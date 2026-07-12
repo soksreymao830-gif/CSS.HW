@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Button Styles</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: #fff;
+            padding: 40px;
+        }
+
+        .section-label {
+            font-weight: 600;
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .panel {
+            border: 3px solid #000;
+            border-radius: 4px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            max-width: 900px;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .row+.row {
+            margin-top: 12px;
+        }
+
+        /* --- Base button --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 14px;
+            line-height: 1;
+            padding: 9px 18px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            background: #fff;
+            color: #333;
+            transition: all 0.15s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        /* Primary */
+        .btn-primary {
+            background: #1677ff;
+            border-color: #1677ff;
+            color: #fff;
+        }
+
+        /* Default */
+        .btn-default {
+            background: #fff;
+            border-color: #d9d9d9;
+            color: #333;
+        }
+
+        /* Dashed */
+        .btn-dashed {
+            background: #fff;
+            border: 1px dashed #d9d9d9;
+            color: #333;
+        }
+
+        /* Text */
+        .btn-text {
+            background: transparent;
+            border-color: transparent;
+            color: #333;
+            padding: 9px 12px;
+        }
+
+        /* Link */
+        .btn-link {
+            background: transparent;
+            border-color: transparent;
+            color: #1677ff;
+            padding: 9px 4px;
+        }
+
+        .btn-link:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Rounded / circular buttons --- */
+        .btn-round {
+            border-radius: 999px;
+        }
+
+        .btn-circle {
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            border-radius: 50%;
+        }
+
+        .btn-dashed-round {
+            border: 1px dashed #d9d9d9;
+            color: #333;
+            background: #fff;
+        }
+
+        /* --- Block buttons --- */
+        .btn-block {
+            display: flex;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .btn-block+.btn-block {
+            margin-top: 14px;
+        }
+
+        .btn-disabled {
+            background: #f5f5f5;
+            border-color: #d9d9d9;
+            color: #bfbfbf;
+            cursor: not-allowed;
+        }
+
+        /* simple search icon using CSS (no external assets) */
+        .icon-search {
+            width: 14px;
+            height: 14px;
+            border: 2px solid currentColor;
+            border-radius: 50%;
+            position: relative;
+            display: inline-block;
+        }
+
+        .icon-search::after {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 7px;
+            background: currentColor;
+            bottom: -7px;
+            right: -3px;
+            transform: rotate(-45deg);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="section-label">Basic buttons:</div>
+    <div class="panel">
+        <div class="row">
+            <button class="btn btn-primary">Primary Button</button>
+            <button class="btn btn-default">Default Button</button>
+            <button class="btn btn-dashed">Dashed Button</button>
+            <button class="btn btn-text">Text Button</button>
+            <button class="btn btn-link">Link Button</button>
+        </div>
+    </div>
+
+    <div class="section-label">Rounded buttons:</div>
+    <div class="panel">
+        <div class="row">
+            <button class="btn btn-primary btn-circle"><span class="icon-search"></span></button>
+            <button class="btn btn-primary btn-circle">A</button>
+            <button class="btn btn-primary btn-round"><span class="icon-search"></span>Search</button>
+            <button class="btn btn-dashed-round btn-circle"><span class="icon-search"></span></button>
+            <button class="btn btn-default btn-round"><span class="icon-search"></span>Search</button>
+        </div>
+        <div class="row">
+            <button class="btn btn-default btn-circle"><span class="icon-search"></span></button>
+            <button class="btn btn-default btn-round"><span class="icon-search"></span>Search</button>
+            <button class="btn btn-dashed-round btn-circle"><span class="icon-search"></span></button>
+            <button class="btn btn-dashed-round btn-round"><span class="icon-search"></span>Search</button>
+            <button class="btn btn-dashed-round btn-circle"><span class="icon-search"></span></button>
+        </div>
+    </div>
+
+    <div class="section-label">Block buttons:</div>
+    <div class="panel">
+        <button class="btn btn-primary btn-block" style="justify-content:center;">Primary</button>
+        <button class="btn btn-default btn-block" style="justify-content:center;">Default</button>
+        <button class="btn btn-dashed btn-block" style="justify-content:center;">Dashed</button>
+        <button class="btn btn-disabled btn-block" style="justify-content:center;" disabled>disabled</button>
+        <button class="btn btn-text btn-block" style="justify-content:center;">text</button>
+        <button class="btn btn-link btn-block" style="justify-content:center;">Link</button>
+    </div>
+
+</body>
+
+</html>

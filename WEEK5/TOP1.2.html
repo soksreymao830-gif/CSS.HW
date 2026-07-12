@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Button Groups</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #fff;
+      padding: 40px;
+    }
+
+    .section-label {
+      font-weight: 600;
+      font-size: 15px;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .panel {
+      border: 3px solid #000;
+      border-radius: 4px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: inline-block;
+    }
+
+    /* --- Shared button-group base --- */
+    .btn-group {
+      display: inline-flex;
+    }
+
+    .btn-group button {
+      font-size: 14px;
+      padding: 9px 20px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      background: #fff;
+      color: #333;
+      transition: all 0.15s ease;
+    }
+
+    .btn-group button:not(:last-child) {
+      border-right: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* --- Horizontal: Left / Middle / Right --- */
+    .group-horizontal button {
+      background: #1677ff;
+      color: #fff;
+      border-radius: 0;
+    }
+
+    .group-horizontal button:first-child {
+      border-top-left-radius: 6px;
+      border-bottom-left-radius: 6px;
+    }
+
+    .group-horizontal button:last-child {
+      border-top-right-radius: 6px;
+      border-bottom-right-radius: 6px;
+      border-right: none;
+    }
+
+    .group-horizontal button:hover {
+      background: #0f5fd6;
+    }
+
+    /* --- Pagination style: 1 2 3 4 --- */
+    .group-pagination button {
+      background: #fff;
+      color: #999;
+      border: 1px solid #d9d9d9;
+      padding: 9px 16px;
+      border-right: none;
+    }
+
+    .group-pagination button:first-child {
+      border-top-left-radius: 6px;
+      border-bottom-left-radius: 6px;
+    }
+
+    .group-pagination button:last-child {
+      border-top-right-radius: 6px;
+      border-bottom-right-radius: 6px;
+      border-right: 1px solid #d9d9d9;
+    }
+
+    .group-pagination button.active {
+      background: #595959;
+      color: #fff;
+      border-color: #595959;
+    }
+
+    .group-pagination button:hover:not(.active) {
+      color: #1677ff;
+    }
+
+    /* --- Vertical stacked buttons --- */
+    .group-vertical {
+      flex-direction: column;
+      width: 130px;
+    }
+
+    .group-vertical button {
+      background: #1677ff;
+      color: #fff;
+      border-radius: 0;
+      border-right: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 12px 0;
+    }
+
+    .group-vertical button:first-child {
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+    }
+
+    .group-vertical button:last-child {
+      border-bottom-left-radius: 6px;
+      border-bottom-right-radius: 6px;
+      border-bottom: none;
+    }
+
+    .group-vertical button:hover {
+      background: #0f5fd6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="section-label">Horizontal:</div>
+  <div class="panel">
+    <div class="btn-group group-horizontal">
+      <button>Left</button>
+      <button>Middle</button>
+      <button>Right</button>
+    </div>
+  </div>
+
+  <br>
+
+  <div class="panel">
+    <div class="btn-group group-pagination">
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button class="active">4</button>
+    </div>
+  </div>
+
+  <br>
+
+  <div class="section-label">Vertical:</div>
+  <div class="panel">
+    <div class="btn-group group-vertical">
+      <button>Button</button>
+      <button>Button</button>
+      <button>Button</button>
+      <button>Button</button>
+      <button>Button</button>
+      <button>Button</button>
+    </div>
+  </div>
+
+</body>
+
+</html>

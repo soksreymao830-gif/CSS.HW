@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Input Styles</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: #fff;
+            padding: 40px;
+        }
+
+        .section-label {
+            font-weight: 600;
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .panel {
+            border: 3px solid #000;
+            border-radius: 4px;
+            padding: 24px;
+            margin-bottom: 24px;
+            max-width: 850px;
+        }
+
+        .field {
+            display: flex;
+            align-items: center;
+        }
+
+        .field+.field {
+            margin-top: 16px;
+        }
+
+        input {
+            font-size: 14px;
+            color: #333;
+            outline: none;
+            font-family: inherit;
+        }
+
+        input::placeholder {
+            color: #bfbfbf;
+        }
+
+        /* --- Basic input --- */
+        .input-basic {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+        }
+
+        .input-basic:focus {
+            border-color: #1677ff;
+        }
+
+        /* --- Icon input --- */
+        .input-icon-wrap {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            padding: 0 12px;
+            color: #999;
+        }
+
+        .input-icon-wrap input {
+            border: none;
+            padding: 10px 8px;
+            flex: 1;
+        }
+
+        .input-icon-wrap.large input {
+            padding: 12px 8px;
+            font-size: 15px;
+        }
+
+        .input-icon-wrap.small input {
+            padding: 6px 8px;
+            font-size: 13px;
+        }
+
+        .input-icon-wrap svg {
+            flex-shrink: 0;
+        }
+
+        /* --- Styled inputs --- */
+        .input-plain {
+            width: 320px;
+            padding: 10px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+        }
+
+        .input-addon-group {
+            display: flex;
+            width: 320px;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .addon {
+            background: #fafafa;
+            color: #666;
+            padding: 10px 14px;
+            border-right: 1px solid #d9d9d9;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .input-addon-group input {
+            border: none;
+            padding: 10px 12px;
+            flex: 1;
+            width: 0;
+        }
+
+        .search-group {
+            width: 320px;
+        }
+
+        .search-group .addon {
+            border-right: 1px solid #d9d9d9;
+        }
+
+        .search-group .icon-btn {
+            background: #fafafa;
+            border-left: 1px solid #d9d9d9;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .combine-group {
+            display: flex;
+            width: 500px;
+        }
+
+        .combine-group input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px 0 0 6px;
+            border-right: none;
+        }
+
+        .combine-group button {
+            background: #1677ff;
+            color: #fff;
+            border: none;
+            padding: 0 22px;
+            border-radius: 0 6px 6px 0;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .combine-group button:hover {
+            background: #0f5fd6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Basic Input -->
+    <div class="section-label">Basic Input:</div>
+    <div class="panel">
+        <input class="input-basic" type="text" placeholder="Basic usage">
+    </div>
+
+    <!-- Icon Input -->
+    <div class="section-label">Icon Input:</div>
+    <div class="panel">
+        <div class="field">
+            <div class="input-icon-wrap large">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                    <circle cx="8" cy="4.5" r="3" />
+                    <path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+                </svg>
+                <input type="text" placeholder="large size">
+            </div>
+        </div>
+        <div class="field">
+            <div class="input-icon-wrap">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
+                    <circle cx="8" cy="4.5" r="3" />
+                    <path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+                </svg>
+                <input type="text" placeholder="default size">
+            </div>
+        </div>
+        <div class="field">
+            <div class="input-icon-wrap small">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+                    <circle cx="8" cy="4.5" r="3" />
+                    <path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+                </svg>
+                <input type="text" placeholder="small size">
+            </div>
+        </div>
+    </div>
+
+    <!-- Styled Input -->
+    <div class="section-label">Styled Input:</div>
+    <div class="panel">
+        <div class="field">
+            <input class="input-plain" type="text" value="26888888">
+        </div>
+
+        <div class="field">
+            <div class="input-addon-group">
+                <div class="addon">0571</div>
+                <input type="text" value="26888888">
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="input-addon-group search-group">
+                <div class="addon">https://</div>
+                <input type="text" placeholder="input search text">
+                <div class="icon-btn">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <circle cx="7" cy="7" r="5" />
+                        <line x1="11" y1="11" x2="15" y2="15" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="combine-group">
+                <input type="text" placeholder="Combine input and button">
+                <button>Submit</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
